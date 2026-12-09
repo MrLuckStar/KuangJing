@@ -1,8 +1,10 @@
 # 旷境 KuangJing
 
-**一款以中国传统色构成的 Obsidian 主题** · **An Obsidian theme built on traditional Chinese colors**
+**一款以中国传统色构成的 Obsidian 主题** · 
+**An Obsidian theme built on traditional Chinese colors**
 
 > 宣纸为纸，松烟为墨，竹青为骨，天缥为息，黛蓝为远，朱砂为印。
+> 
 > Xuan paper as the page, pine-soot ink as the letters, bamboo green as the frame, sky-blue as the breath, indigo as the distance, cinnabar as the seal.
 
 ---
@@ -19,6 +21,7 @@
 | 宣纸暖白 Xuan Paper | `#F7F4EA` | 纸色底 · Paper background |
 
 亮色模式以宣纸为底、竹青为骨；暗色模式以松烟为底、天缥为息。朱砂只用于点睛，不大面积铺陈。
+
 Light mode uses warm paper with bamboo green; dark mode uses pine-soot ink with sky blue. Cinnabar is reserved for small accents.
 
 ---
@@ -26,6 +29,7 @@ Light mode uses warm paper with bamboo green; dark mode uses pine-soot ink with 
 ## 八套配色 / Eight Color Schemes
 
 每套均含亮色与暗色两版，通过 Style Settings 面板的「配色方案」一键切换。第 1 套保留原默认调调。
+
 Each scheme includes both light and dark variants, switchable via the Style Settings panel. Scheme 01 preserves the original default.
 
 | # | 配色 Scheme | 副标题 Motto |
