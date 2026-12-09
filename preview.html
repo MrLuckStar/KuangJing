@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuangJing · 旷境 — 主题预览</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { min-height: 100vh; background: var(--background-primary); color: var(--text-normal); }
+
+  /* ---------- 顶部工具栏 ---------- */
+  .kj-toolbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 14px 28px;
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--background-modifier-border);
+  }
+  .kj-brand { font-size: 18px; font-weight: 700; letter-spacing: .06em; }
+  .kj-brand span { color: var(--kj-zhusha); }
+  .kj-brand small { font-weight: 400; font-size: 11px; color: var(--text-faint); margin-left: 8px; letter-spacing: .12em; }
+  .kj-group { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .kj-group-label { font-size: 11px; color: var(--text-faint); margin-right: 4px; }
+  .kj-btn {
+    border: 1px solid var(--background-modifier-border);
+    background: var(--background-primary);
+    color: var(--text-muted);
+    border-radius: 6px; padding: 5px 11px; font-size: 12px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .kj-btn:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .kj-btn.on { background: var(--kj-accent); color: #fff; border-color: var(--kj-accent); }
+  .swatch { width: 15px; height: 15px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: -3px; border: 1px solid rgba(128,128,128,.3); }
+
+  /* ---------- 六色色卡 ---------- */
+  .kj-palette {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 10px; padding: 20px 28px;
+    background: var(--background-primary-alt);
+    border-bottom: 1px solid var(--background-modifier-border);
+  }
+  .kj-color { border-radius: 10px; overflow: hidden; border: 1px solid var(--background-modifier-border); }
+  .kj-color-chip { height: 62px; }
+  .kj-color-meta { padding: 8px 10px; background: var(--background-primary); }
+  .kj-color-name { font-size: 13px; font-weight: 600; }
+  .kj-color-hex { font-size: 10px; color: var(--text-faint); font-family: monospace; margin-top: 2px; }
+
+  /* ---------- 模拟 Obsidian 窗口 ---------- */
+  .kj-stage { padding: 24px 28px 60px; }
+  .kj-window {
+    display: grid; grid-template-columns: 220px 1fr;
+    min-height: 900px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 16px 48px rgba(46,53,53,.14);
+    background: var(--background-primary);
+  }
+  .kj-side {
+    background: var(--background-secondary);
+    border-right: 1px solid var(--background-modifier-border);
+    padding: 14px 10px;
+  }
+  .kj-vault {
+    font-size: 11px; color: var(--text-faint); text-transform: uppercase;
+    letter-spacing: .12em; padding: 4px 10px 14px;
+  }
+  .kj-nav-row {
+    padding: 6px 10px; border-radius: 4px; font-size: 13px;
+    color: var(--text-muted); display: flex; align-items: center; gap: 8px; cursor: pointer;
+  }
+  .kj-nav-row:hover { background: var(--background-modifier-hover); }
+  .kj-nav-row.folder { font-weight: 600; color: var(--text-normal); }
+  .kj-nav-row.active { background: var(--kj-accent-soft); border-left: 2px solid var(--kj-accent); color: var(--text-normal); }
+  .kj-nav-row .ico { color: var(--kj-accent); font-size: 11px; width: 14px; }
+
+  .kj-main { display: flex; flex-direction: column; min-width: 0; }
+  .kj-tabs {
+    display: flex; align-items: stretch; height: 36px;
+    background: var(--tab-container-background);
+    border-bottom: 1px solid var(--background-modifier-border);
+  }
+  .kj-tab {
+    padding: 0 16px; display: flex; align-items: center; font-size: 12px;
+    color: var(--tab-text-color); border-right: 1px solid var(--background-modifier-border);
+    position: relative;
+  }
+  .kj-tab.active { background: var(--background-primary); color: var(--kj-accent); }
+  .kj-tab.active::before {
+    content: ""; position: absolute; top: 0; left: 10px; right: 10px;
+    height: 2px; background: var(--kj-accent); border-radius: 2px;
+  }
+  .kj-content { flex: 1; min-width: 0; overflow: auto; padding: 24px 40px 60px; }
+
+  /* 正文排版（复用主题的 markdown-preview-view 样式） */
+  .kj-content .markdown-preview-view { padding: 0; }
+  .kj-content p { margin: .9em 0; }
+  .kj-content h1:first-child { margin-top: 0; }
+
+  .demo-callout {
+    background: var(--blockquote-background-color);
+    border-left: 3px solid var(--kj-tianpiao);
+    border-radius: 0 var(--kj-radius) var(--kj-radius) 0;
+    padding: 12px 16px; margin: 1.2em 0; color: var(--text-muted); font-size: 14px;
+  }
+  .demo-cta {
+    display: inline-block; background: var(--kj-accent); color: #fff;
+    border-radius: 5px; padding: 7px 16px; font-size: 13px; margin-top: 8px;
+  }
+  .demo-hr-note { font-size: 11px; color: var(--text-faint); text-align: center; margin-top: -12px; }
+
+  @media (max-width: 900px) {
+    .kj-palette { grid-template-columns: repeat(3, 1fr); }
+    .kj-window { grid-template-columns: 1fr; }
+    .kj-side { display: none; }
+    .kj-content { padding: 20px; }
+  }
+</style>
+</head>
+<body class="theme-light kj-scheme-xuanzhi kj-accent-zhuqing kj-table-short kj-borders kj-title-ornament kj-heading-label kj-cinnabar-highlight kj-paper-tone">
+
+<div class="kj-toolbar">
+  <div class="kj-brand">旷境 <span>KuangJing</span><small>THEME PREVIEW · v0.2.3</small></div>
+  <div class="kj-group">
+    <span class="kj-group-label">模式</span>
+    <button class="kj-btn on" data-mode="theme-light">宣纸 · 亮</button>
+    <button class="kj-btn" data-mode="theme-dark">松烟 · 暗</button>
+  </div>
+  <div class="kj-group">
+    <span class="kj-group-label">强调色</span>
+    <button class="kj-btn on" data-accent="kj-accent-zhuqing"><i class="swatch" style="background:#6f8f5f"></i>竹青</button>
+    <button class="kj-btn" data-accent="kj-accent-tianpiao"><i class="swatch" style="background:#6faec2"></i>天缥</button>
+    <button class="kj-btn" data-accent="kj-accent-zhusha"><i class="swatch" style="background:#cc4033"></i>朱砂</button>
+    <button class="kj-btn" data-accent="kj-accent-dailan"><i class="swatch" style="background:#3e4f77"></i>黛蓝</button>
+  </div>
+  <div class="kj-group">
+    <span class="kj-group-label">表格</span>
+    <button class="kj-btn on" data-table="kj-table-short">短</button>
+    <button class="kj-btn" data-table="kj-table-medium">中</button>
+    <button class="kj-btn" data-table="kj-table-long">长</button>
+    <button class="kj-btn" data-table="kj-table-full">满</button>
+  </div>
+  <div class="kj-group" style="width:100%">
+    <span class="kj-group-label">配色（8 套）</span>
+    <button class="kj-btn on" data-scheme="kj-scheme-xuanzhi">01 宣纸·竹青</button>
+    <button class="kj-btn" data-scheme="kj-scheme-tianqing">02 天青·素笺</button>
+    <button class="kj-btn" data-scheme="kj-scheme-zhuying">03 竹影·苍苔</button>
+    <button class="kj-btn" data-scheme="kj-scheme-xiangse">04 缃色·芸帙</button>
+    <button class="kj-btn" data-scheme="kj-scheme-zhusha">05 朱砂·丹霞</button>
+    <button class="kj-btn" data-scheme="kj-scheme-jilan">06 霁蓝·沉星</button>
+    <button class="kj-btn" data-scheme="kj-scheme-shuimo">07 水墨·玄素</button>
+    <button class="kj-btn" data-scheme="kj-scheme-yuebai">08 月白·清辉</button>
+  </div>
+</div>
+
+<div class="kj-palette">
+  <div class="kj-color"><div class="kj-color-chip" style="background:#6f8f5f"></div><div class="kj-color-meta"><div class="kj-color-name">竹青</div><div class="kj-color-hex">#6F8F5F · 主色</div></div></div>
+  <div class="kj-color"><div class="kj-color-chip" style="background:#6faec2"></div><div class="kj-color-meta"><div class="kj-color-name">天缥</div><div class="kj-color-hex">#6FAEC2 · 辅色</div></div></div>
+  <div class="kj-color"><div class="kj-color-chip" style="background:#cc4033"></div><div class="kj-color-meta"><div class="kj-color-name">朱砂</div><div class="kj-color-hex">#CC4033 · 点睛</div></div></div>
+  <div class="kj-color"><div class="kj-color-chip" style="background:#3e4f77"></div><div class="kj-color-meta"><div class="kj-color-name">黛蓝</div><div class="kj-color-hex">#3E4F77 · 远色</div></div></div>
+  <div class="kj-color"><div class="kj-color-chip" style="background:#2e3535"></div><div class="kj-color-meta"><div class="kj-color-name">松烟墨</div><div class="kj-color-hex">#2E3535 · 墨色</div></div></div>
+  <div class="kj-color"><div class="kj-color-chip" style="background:#f7f4ea; border-bottom:1px solid #ddd"></div><div class="kj-color-meta"><div class="kj-color-name">宣纸暖白</div><div class="kj-color-hex">#F7F4EA · 纸色</div></div></div>
+</div>
+
+<div class="kj-stage">
+  <div class="kj-window">
+    <aside class="kj-side">
+      <div class="kj-vault">错题本 / Vault</div>
+      <div class="kj-nav-row folder"><span class="ico">▾</span> 01 · 数学</div>
+      <div class="kj-nav-row active"><span class="ico">·</span> 函数与导数</div>
+      <div class="kj-nav-row"><span class="ico">·</span> 立体几何</div>
+      <div class="kj-nav-row"><span class="ico">·</span> 概率统计</div>
+      <div class="kj-nav-row folder"><span class="ico">▾</span> 02 · 物理</div>
+      <div class="kj-nav-row"><span class="ico">·</span> 力学错题</div>
+      <div class="kj-nav-row"><span class="ico">·</span> 电磁感应</div>
+      <div class="kj-nav-row folder"><span class="ico">▸</span> 03 · 英语</div>
+      <div class="kj-nav-row folder"><span class="ico">▸</span> 04 · 语文</div>
+    </aside>
+
+    <div class="kj-main">
+      <div class="kj-tabs">
+        <div class="kj-tab active">函数与导数</div>
+        <div class="kj-tab">力学错题</div>
+        <div class="kj-tab">＋</div>
+      </div>
+
+      <div class="kj-content">
+        <div class="markdown-preview-view">
+          <h1>函数与导数 · 错题整理</h1>
+          <p>这是 <strong>旷境 KuangJing</strong> 主题的正文预览。以宣纸为纸、松烟为墨，竹青作骨、天缥作息，黛蓝写远意，朱砂落一枚印。</p>
+
+          <h2>一、题目</h2>
+          <p>已知函数 <code>f(x) = x³ − 3ax² + 3x</code> 在区间 <code>(0, 1)</code> 内存在极值点，求实数 <code>a</code> 的取值范围，并讨论其单调性。</p>
+
+          <div class="demo-callout">
+            <strong>解题思路</strong> — 先对函数求导，令 <code>f'(x) = 0</code>，再结合判别式与区间端点进行分类讨论。
+          </div>
+
+          <h2>二、我的解答</h2>
+          <blockquote>
+            求导得 f'(x) = 3x² − 6ax + 3 = 3(x² − 2ax + 1)。<br>
+            由题意，方程在 (0, 1) 内有实根，故 Δ &gt; 0 且两根落在区间内。
+          </blockquote>
+
+          <pre><code>function derivative(a) {
+  const delta = 4 * a * a - 4;
+  if (delta &lt;= 0) return "no extremum";
+  const x1 = a - Math.sqrt(a * a - 1);
+  const x2 = a + Math.sqrt(a * a - 1);
+  return [x1, x2].filter(x =&gt; x &gt; 0 &amp;&amp; x &lt; 1);
+}</code></pre>
+
+          <h3>分类讨论</h3>
+          <table>
+            <thead><tr><th>情形</th><th>条件</th><th>结论</th></tr></thead>
+            <tbody>
+              <tr><td>①</td><td>a ≤ 1</td><td>无极值点</td></tr>
+              <tr><td>②</td><td>1 &lt; a &lt; 2</td><td>一个极值点</td></tr>
+              <tr><td>③</td><td>a ≥ 2</td><td>两个极值点（需验证）</td></tr>
+            </tbody>
+          </table>
+
+          <h2>三、易错点</h2>
+          <ul>
+            <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" checked> 忽略了端点 <code>x = 0</code> 与 <code>x = 1</code> 不在开区间内</li>
+            <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 未验证 Δ &gt; 0 的前提条件</li>
+            <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 两根之积为 1，故不可能同时落在 (0,1) 内</li>
+          </ul>
+
+          <h4>四级标题 · 备注</h4>
+          <p>把鼠标移到标题上，左侧会浮出对应颜色的层级小标。</p>
+          <h5>五级标题 · 补充</h5>
+          <p>H1 至 H6 各有其色，取自中国风色板图谱。</p>
+          <h6>六级标题 · 细目</h6>
+          <p>亮色与暗色模式下会切换为各自易读的一组颜色。</p>
+
+          <p>相关标签：<span class="tag">#数学</span> <span class="tag">#导数</span> <span class="tag">#易错题</span>　参考：<a href="#" class="internal-link">[[导数基本公式]]</a> 与 <a href="#">外部资料</a>。</p>
+
+          <p>用 <mark>朱砂</mark> 标出最需要记住的结论：<strong>两根之积恒为 1</strong>。</p>
+
+          <hr>
+          <div class="demo-hr-note">↑ 竹青 → 天缥 → 朱砂 渐变分隔线</div>
+
+          <div class="demo-cta">这是一枚按钮</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const body = document.body;
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.remove('theme-light', 'theme-dark');
+      body.classList.add(btn.dataset.mode);
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b === btn));
+    });
+  });
+  document.querySelectorAll('[data-accent]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.remove('kj-accent-zhuqing', 'kj-accent-tianpiao', 'kj-accent-zhusha', 'kj-accent-dailan');
+      body.classList.add(btn.dataset.accent);
+      document.querySelectorAll('[data-accent]').forEach(b => b.classList.toggle('on', b === btn));
+    });
+  });
+  document.querySelectorAll('[data-table]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.remove('kj-table-short', 'kj-table-medium', 'kj-table-long', 'kj-table-full');
+      body.classList.add(btn.dataset.table);
+      document.querySelectorAll('[data-table]').forEach(b => b.classList.toggle('on', b === btn));
+    });
+  });
+  document.querySelectorAll('[data-scheme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.remove('kj-scheme-xuanzhi','kj-scheme-tianqing','kj-scheme-zhuying','kj-scheme-xiangse','kj-scheme-zhusha','kj-scheme-jilan','kj-scheme-shuimo','kj-scheme-yuebai');
+      body.classList.add(btn.dataset.scheme);
+      document.querySelectorAll('[data-scheme]').forEach(b => b.classList.toggle('on', b === btn));
+    });
+  });
+</script>
+</body>
+</html>
