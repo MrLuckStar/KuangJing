@@ -75,6 +75,8 @@ All toggles live in the theme's own settings panel under **Settings → Appearan
    Select **KuangJing** in the theme list.
 3. 若列表未刷新，重启 Obsidian。
    Restart Obsidian if the theme does not appear.
+4. 多种主题管理请使用插件Style Manager。
+   For managing multiple themes, please use the Style Manager plugin.
 
 ---
 
@@ -93,6 +95,7 @@ Special thanks to [WorkBuddy](https://www.workbuddy.cn/), Hunyuan AI (Tencent Hu
 ## 许可 / License
 
 KuangJing 本体代码遵循 MIT License。第三方声明见 [ATTRIBUTION.md](ATTRIBUTION.md)。
+
 KuangJing itself is released under the MIT License. Third-party notices are in [ATTRIBUTION.md](ATTRIBUTION.md).
 
 <!-- 发布前请补充 / Before publishing:
