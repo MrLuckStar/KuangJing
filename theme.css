@@ -1,6 +1,6 @@
 /* ============================================================
    KuangJing · 旷境 — Obsidian Theme
-   Version: 0.2.3
+   Version: 1.0.3
 
    ============================================================
    ACKNOWLEDGEMENT / 鸣谢
@@ -46,13 +46,13 @@ settings:
         id: kj-scheme
         title: 配色方案（8 套）
         title.zh: 配色方案（8 套）
-        description: 八套中国色配色，每套均含亮色与暗色两版；第 1 套为原默认宣纸/松烟调调
-        description.zh: 八套中国色配色，每套均含亮色与暗色两版；第 1 套为原默认
+        description: 八套中国色配色，每套均含亮色与暗色两版；默认第 8 套月白·清辉
+        description.zh: 八套中国色配色，每套均含亮色与暗色两版；默认第 8 套月白·清辉
         type: class-select
         allowEmpty: false
-        default: kj-scheme-xuanzhi
+        default: kj-scheme-yuebai
         options:
-            -   label: 01 宣纸·竹青（原默认）
+            -   label: 01 宣纸·竹青
                 value: kj-scheme-xuanzhi
             -   label: 02 天青·素笺
                 value: kj-scheme-tianqing
@@ -66,7 +66,7 @@ settings:
                 value: kj-scheme-jilan
             -   label: 07 水墨·玄素
                 value: kj-scheme-shuimo
-            -   label: 08 月白·清辉
+            -   label: 08 月白·清辉（默认）
                 value: kj-scheme-yuebai
     -
         id: kj-readable-line
@@ -669,18 +669,6 @@ body.kj-title-ornament .markdown-preview-view h1::before {
 .cm-editor .cm-header-2 {
     font-size: 1.45em;
     margin-top: 1.5em;
-    padding-left: 14px;
-    position: relative;
-}
-.markdown-preview-view h2::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.18em;
-    bottom: 0.18em;
-    width: 4px;
-    border-radius: 3px;
-    background: var(--kj-accent);
 }
 
 .markdown-preview-view h3,
@@ -1342,7 +1330,7 @@ button,
    参考风格：Obsidian 中国色护眼主题 · 六六大顺
    ============================================================ */
 
-/* ===== 01. 宣纸·竹青 | 亮+暗 | 宣纸为纸，竹青为骨（原默认调调） ===== */
+/* ===== 01. 宣纸·竹青 | 亮+暗 | 宣纸为纸，竹青为骨（初版默认调调） ===== */
 
 body.kj-scheme-xuanzhi.theme-light {
     --background-primary: #f3f5ee;

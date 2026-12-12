@@ -1,15 +1,63 @@
 # 旷境 KuangJing
 
-**一款以中国传统色构成的 Obsidian 主题** · 
-**An Obsidian theme built on traditional Chinese colors**
+[![版本 / Version](https://img.shields.io/badge/version-1.0.3-528184?style=flat-square)](https://github.com/MrLuckStar/KuangJing/releases)
+[![Obsidian](https://img.shields.io/badge/Obsidian-%E4%B8%BB%E9%A2%98-theme?style=flat-square&color=7c3aed)](https://obsidian.md/)
+[![许可 / License](https://img.shields.io/badge/license-MIT-8c763c?style=flat-square)](LICENSE)
+[![下载 / Downloads](https://img.shields.io/github/downloads/MrLuckStar/KuangJing/total?style=flat-square&color=467fc4)](https://github.com/MrLuckStar/KuangJing/releases)
+
+**一款以中国传统色构成的 Obsidian 主题** · **An Obsidian theme built on traditional Chinese colors**
+
+作者 / Author: **MrLuckStar** · 仓库 / Repository: [github.com/MrLuckStar/KuangJing](https://github.com/MrLuckStar/KuangJing)
+
+> **适合谁 / Who it's for** — 喜欢东方留白与纸质感、希望开箱即用且护眼、又不想手写 CSS 的 Obsidian 用户。
+> For readers who love Eastern aesthetics and paper-like calm, want eye-friendly defaults out of the box, and prefer toggles over editing CSS.
+
+> 以「框景」为灵感，含蓄留白。
+> Inspired by *frame-viewing* (框景) — reserved composition and quiet negative space.
 
 > 宣纸为纸，松烟为墨，竹青为骨，天缥为息，黛蓝为远，朱砂为印。
-> 
+>
 > Xuan paper as the page, pine-soot ink as the letters, bamboo green as the frame, sky-blue as the breath, indigo as the distance, cinnabar as the seal.
+
+**亮色 / Light**
+
+![旷境亮色预览 / KuangJing light preview](Screenshot.jpg)
+
+**暗色 / Dark**
+
+![旷境暗色预览 / KuangJing dark preview](Screenshot-dark.jpg)
+
+> ⚠️ **使用前请安装 [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) 插件**，本主题的配色与所有开关都在该面板中调节。
+> **Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin first** — all schemes and toggles live in its panel.
+
+---
+
+## 目录 / Contents
+
+- [概览 / Overview](#概览--overview)
+- [六色 / The Six Colors](#六色--the-six-colors)
+- [八套配色 / Eight Color Schemes](#八套配色--eight-color-schemes)
+- [特性 / Features](#特性--features)
+- [安装 / Installation](#安装--installation)
+- [自定义 / Customization](#自定义--customization)
+- [鸣谢 / Credits](#鸣谢--credits)
+- [许可 / License](#许可--license)
+
+---
+
+## 概览 / Overview
+
+旷境是一套偏纸感、护眼的中国风 Obsidian 主题：**八套配色，每套含亮暗双版，默认「月白·清辉」**。所有细节通过 Style Settings 面板开关，无需手写 CSS。正文默认铺满窗口宽度，表格默认按内容收缩。
+
+KuangJing is a paper-toned, eye-friendly Obsidian theme built on traditional Chinese colors. It ships with **eight color schemes, each with light and dark variants, defaulting to Moon-white & Clear Light**. Every detail is toggleable through the Style Settings panel — no CSS editing required. Content fills the window by default and tables stay compact.
 
 ---
 
 ## 六色 / The Six Colors
+
+下表为初版「宣纸·竹青」的基准色系；八套配色在此基础上各自衍生出亮暗两版，当前默认的「月白·清辉」采用月白与青灰调。
+
+The six colors below are the original Xuan-paper & bamboo-green baseline; all eight schemes derive from them with light and dark variants. The current default, Moon-white & Clear Light, uses moon-white and blue-grey tones.
 
 | 色名 Color | 色值 Hex | 角色 Role |
 |---|---|---|
@@ -28,59 +76,69 @@ Light mode uses warm paper with bamboo green; dark mode uses pine-soot ink with 
 
 ## 八套配色 / Eight Color Schemes
 
-每套均含亮色与暗色两版，通过 Style Settings 面板的「配色方案」一键切换。第 1 套保留原默认调调。
+每套均含亮色与暗色两版，通过 Style Settings 面板的「配色方案」一键切换。默认第 8 套「月白·清辉」，第 1 套保留初版调调。
 
-Each scheme includes both light and dark variants, switchable via the Style Settings panel. Scheme 01 preserves the original default.
+Each scheme includes both light and dark variants, switchable via the Style Settings panel. Scheme 08 (Moon-white) is the default; scheme 01 preserves the original look.
 
 | # | 配色 Scheme | 副标题 Motto |
 |---|---|---|
-| 01 | 宣纸·竹青 | 宣纸为纸，竹青为骨（原默认）· Paper & bamboo green |
+| 01 | 宣纸·竹青 | 宣纸为纸，竹青为骨（初版默认）· Paper & bamboo green |
 | 02 | 天青·素笺 | 雨过天青云破处 · Sky-blue after rain |
 | 03 | 竹影·苍苔 | 竹影扫阶尘不动 · Bamboo shadows on moss |
 | 04 | 缃色·芸帙 | 芸帙飘香，书卷气 · Yellowed scrolls |
 | 05 | 朱砂·丹霞 | 朱砂点染，丹霞映日 · Cinnabar & rosy clouds |
 | 06 | 霁蓝·沉星 | 雨后霁蓝，星沉于海 · Clear blue & sunken stars |
 | 07 | 水墨·玄素 | 墨分五色，玄素为底 · Ink's five shades |
-| 08 | 月白·清辉 | 月白风清，清辉满纸 · Moon-white & clear light |
+| 08 | 月白·清辉（默认） | 月白风清，清辉满纸 · Moon-white & clear light |
 
 ---
 
 ## 特性 / Features
 
-- **双模式** 亮色「宣纸」/ 暗色「松烟」两套完整配色映射。
-  **Two modes** — complete light (paper) and dark (ink) palettes.
-- **四种强调色** 竹青 / 天缥 / 朱砂 / 黛蓝，各有明暗 9 阶色阶。
-  **Four accents** — bamboo green / sky blue / cinnabar / indigo, each with 9 light and dark steps.
-- **标题朱印** H1 下方的竹青渐变细线与朱砂小印，可开关。
-  **Title seal** — gradient rule and small cinnabar seal under H1, toggleable.
-- **标题层级标记** 鼠标悬停在标题上时，左侧浮出 H1 / H2 / … / H6 小标；六级各用一种中国风色（亮色：中国红 / 竹青 / 景泰蓝 / 栗色 / 紫檀 / 鸦青；暗色：浅绛 / 铜绿 / 天水碧 / 缃色 / 藕荷 / 月白），阅读视图与实时预览均生效，可开关。
-  **Heading level badges** — hovering a heading reveals an H1 / H2 / … / H6 badge on its left, each level in its own Chinese traditional color (light: Chinese red / bamboo green / cloisonné blue / chestnut / purple sandalwood / crow green; dark: light crimson / copper green / sky-blue / pale ochre / lotus root / moon white); works in reading view and live preview, toggleable.
-- **正文自适应铺满** 默认关闭 Obsidian 的「可读行长度」，正文铺满窗口宽度；可在设置里切回固定行宽居中窄栏。
-  **Full-width reading** — readable line length is off by default so content fills the window; toggle it back on in settings.
-- **表格宽度四档** 短（按内容）/ 中（60%）/ 长（85%）/ 满（100%），默认短表格，不再撑满整页。
-  **Four table widths** — short (content-fit) / medium (60%) / long (85%) / full (100%), short by default.
-- **侧边栏可调** 文件树字体大小滑块（11–20px，默认 15px）；悬停效果三档：柔和（中性极淡底色、文字不变色）/ 关闭 / 原样。
-  **Sidebar controls** — file-tree font-size slider (11–20px, default 15px) and three hover modes: soft (neutral faint background, text unchanged) / off / native.
-- **细边框与圆角** 面板、代码块、引用、表格、Callout 统一边框语言，圆角可调。
-  **Fine borders & radii** — consistent borders on panels, code, quotes, tables, callouts; adjustable radius.
-- **细节打磨** 三级嵌套引用变色、渐变分隔线、任务复选框、标签药丸、滚动条、标签页指示线、移动端适配。
-  **Details** — nested blockquote colors, gradient rules, task checkboxes, pill tags, scrollbars, tab indicators, mobile support.
-
-以上开关均位于 **设置 → 外观 → 主题 → Style Settings**（需 Style Settings 插件）中主题自带的设置面板。
-All toggles live in the theme's own settings panel under **Settings → Appearance → Themes → Style Settings** (requires the Style Settings plugin).
+- **双模式 / Two modes** — 亮色「宣纸」与暗色「松烟」两套完整配色映射。
+  Complete light (paper) and dark (ink) palette mappings.
+- **四种强调色 / Four accents** — 竹青 / 天缥 / 朱砂 / 黛蓝，明暗各 9 阶色阶。
+  Bamboo green / sky blue / cinnabar / indigo, each with 9 light and 9 dark steps.
+- **标题朱印 / Title seal** — H1 下方的竹青渐变细线与朱砂小印，可开关。
+  Gradient rule and small cinnabar seal under H1, toggleable.
+- **标题层级标记 / Heading level badges** — 悬停标题时左侧浮出 H1–H6 小标，六级各用一种中国色（亮色：中国红 / 竹青 / 景泰蓝 / 栗色 / 紫檀 / 鸦青；暗色：浅绛 / 铜绿 / 天水碧 / 缃色 / 藕荷 / 月白），阅读视图与实时预览均生效，可开关。
+  Hovering a heading reveals an H1–H6 badge on its left, each level in its own Chinese color (light: Chinese red / bamboo green / cloisonné blue / chestnut / purple sandalwood / crow green; dark: light crimson / copper green / sky-blue / pale ochre / lotus root / moon white); works in reading view and live preview, toggleable.
+- **正文自适应铺满 / Full-width reading** — 默认关闭 Obsidian 的「可读行长度」，正文铺满窗口；可在设置里切回固定行宽居中窄栏。
+  Readable line length is off by default so content fills the window; toggle it back on for a centered narrow column.
+- **表格宽度四档 / Four table widths** — 短（按内容）/ 中（60%）/ 长（85%）/ 满（100%），默认短表格。
+  Short (content-fit) / medium (60%) / long (85%) / full (100%), short by default.
+- **侧边栏可调 / Sidebar controls** — 文件树字体大小滑块（11–20px，默认 15px）；悬停效果三档：柔和 / 关闭 / 原样。
+  File-tree font-size slider (11–20px, default 15px) and three hover modes: soft / off / native.
+- **细边框与圆角 / Fine borders & radii** — 面板、代码块、引用、表格、Callout 统一边框语言，圆角可调。
+  Consistent borders on panels, code, quotes, tables and callouts; adjustable radius.
+- **细节打磨 / Details** — 三级嵌套引用变色、渐变分隔线、任务复选框、标签药丸、滚动条、标签页指示线、移动端适配。
+  Nested blockquote colors, gradient rules, task checkboxes, pill tags, scrollbars, tab indicators and mobile support.
 
 ---
 
 ## 安装 / Installation
 
-1. 打开 **设置 → 外观 → 主题 → 管理主题**，或把主题文件夹放入 `<vault>/.obsidian/themes/KuangJing/`。
-   Open **Settings → Appearance → Themes → Manage themes**, or place the folder at `<vault>/.obsidian/themes/KuangJing/`.
+> 前置依赖：**Style Settings** 插件（见上方链接）。不装也能用默认配色，但无法切换八套配色和各项开关。
+> Prerequisite: the **Style Settings** plugin (link above). The theme still works with defaults, but switching schemes and toggles requires it.
+
+1. 打开 **设置 → 外观 → 主题 → 管理主题 → 浏览社区主题**，搜索 `KuangJing` 安装；也可把主题文件夹放入 `<vault>/.obsidian/themes/KuangJing/`。
+   Open **Settings → Appearance → Themes → Browse community themes**, search for `KuangJing`; or place the folder at `<vault>/.obsidian/themes/KuangJing/`.
 2. 在主题列表中选择 **KuangJing**。
    Select **KuangJing** in the theme list.
-3. 若列表未刷新，重启 Obsidian。
+3. 安装并启用 [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) 插件，即可使用全部开关。
+   Install and enable the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin to access all toggles.
+4. 若主题列表未刷新，重启 Obsidian。
    Restart Obsidian if the theme does not appear.
-4. 多种主题管理请使用插件Style Manager。
-   For managing multiple themes, please use the Style Manager plugin.
+5. 需要同时管理多套主题时，可使用 **Style Manager** 插件。
+   To switch between multiple themes, use the **Style Manager** plugin.
+
+---
+
+## 自定义 / Customization
+
+所有开关位于 **设置 → 外观 → 主题 → Style Settings** 中主题自带的设置面板（需先安装 Style Settings 插件）。改完设置后重启 Obsidian 可获得完整效果。
+
+All toggles live in the theme's own settings panel under **Settings → Appearance → Themes → Style Settings** (requires the Style Settings plugin). Restart Obsidian after changing settings for full effect.
 
 ---
 
@@ -102,7 +160,3 @@ KuangJing 本体代码遵循 MIT License。第三方声明见 [ATTRIBUTION.md](A
 
 KuangJing itself is released under the MIT License. Third-party notices are in [ATTRIBUTION.md](ATTRIBUTION.md).
 
-<!-- 发布前请补充 / Before publishing:
-     - 作者署名与仓库链接 / author name and repo URL
-     - 截图 / screenshots
--->
