@@ -118,7 +118,7 @@
   }
 </style>
 </head>
-<body class="theme-light kj-scheme-yuebai kj-accent-zhuqing kj-table-short kj-borders kj-title-ornament kj-heading-label kj-cinnabar-highlight kj-paper-tone">
+<body class="theme-light kj-scheme-yuebai kj-accent-zhuqing kj-table-short kj-borders kj-title-ornament kj-heading-label kj-cinnabar-highlight kj-paper-tone kj-ambient kj-ambient-normal">
 
 <div class="kj-toolbar">
   <div class="kj-brand">旷境 <span>KuangJing</span><small>THEME PREVIEW · v1.0.3</small></div>
@@ -151,6 +151,15 @@
     <button class="kj-btn" data-scheme="kj-scheme-jilan">06 霁蓝·沉星</button>
     <button class="kj-btn" data-scheme="kj-scheme-shuimo">07 水墨·玄素</button>
     <button class="kj-btn on" data-scheme="kj-scheme-yuebai">08 月白·清辉（默认）</button>
+  </div>
+  <div class="kj-group" style="width:100%">
+    <span class="kj-group-label">氛围光晕</span>
+    <button class="kj-btn on" data-ambient="on">开启</button>
+    <button class="kj-btn" data-ambient="off">关闭</button>
+    <span class="kj-group-label" style="margin-left:8px">强度</span>
+    <button class="kj-btn" data-ambient-level="kj-ambient-quiet">静谧</button>
+    <button class="kj-btn on" data-ambient-level="kj-ambient-normal">标准</button>
+    <button class="kj-btn" data-ambient-level="kj-ambient-strong">明显</button>
   </div>
 </div>
 
@@ -277,6 +286,19 @@
       body.classList.remove('kj-scheme-xuanzhi','kj-scheme-tianqing','kj-scheme-zhuying','kj-scheme-xiangse','kj-scheme-zhusha','kj-scheme-jilan','kj-scheme-shuimo','kj-scheme-yuebai');
       body.classList.add(btn.dataset.scheme);
       document.querySelectorAll('[data-scheme]').forEach(b => b.classList.toggle('on', b === btn));
+    });
+  });
+  document.querySelectorAll('[data-ambient]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.toggle('kj-ambient', btn.dataset.ambient === 'on');
+      document.querySelectorAll('[data-ambient]').forEach(b => b.classList.toggle('on', b === btn));
+    });
+  });
+  document.querySelectorAll('[data-ambient-level]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.remove('kj-ambient-quiet', 'kj-ambient-normal', 'kj-ambient-strong');
+      body.classList.add(btn.dataset.ambientLevel);
+      document.querySelectorAll('[data-ambient-level]').forEach(b => b.classList.toggle('on', b === btn));
     });
   });
 </script>

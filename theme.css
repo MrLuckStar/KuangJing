@@ -182,6 +182,30 @@ settings:
         title.zh: 宣纸底纹
         description: 给正文区域极淡的宣纸纤维纹理
         type: class-toggle
+    -
+        id: kj-ambient
+        default: true
+        title: 氛围光晕
+        title.zh: 氛围光晕
+        description: 正文区一层随时间缓缓流转的主题色光晕，极淡、不干扰阅读；每套配色各有专属光晕
+        description.zh: 正文区一层随时间缓缓流转的主题色光晕，极淡、不干扰阅读；每套配色各有专属光晕
+        type: class-toggle
+    -
+        id: kj-ambient-level
+        title: 光晕强度
+        title.zh: 光晕强度
+        description: 静谧最淡、标准适中、明显最浓；默认标准
+        description.zh: 静谧最淡、标准适中、明显最浓；默认标准
+        type: class-select
+        allowEmpty: false
+        default: kj-ambient-normal
+        options:
+            -   label: 静谧（最淡）
+                value: kj-ambient-quiet
+            -   label: 标准（推荐）
+                value: kj-ambient-normal
+            -   label: 明显
+                value: kj-ambient-strong
 */
 
 
@@ -211,6 +235,14 @@ body {
 
     /* ---- 圆角（设置面板可覆盖） ---- */
     --kj-radius: 5px;
+
+    /* ---- 氛围光晕：默认色（各主题在下方各自覆盖）与强度 ---- */
+    --kj-ambient-r: 125;
+    --kj-ambient-g: 146;
+    --kj-ambient-b: 156;
+    --kj-ambient-a: 0.055;
+    --kj-ambient-pos: 30% 22%;
+    --kj-ambient-drift: 60s;
 }
 
 
@@ -1925,4 +1957,71 @@ body[class*="kj-scheme-"].kj-accent-dailan.theme-dark {
     --interactive-accent: #97a6bb;
     --interactive-accent-hover: #b0bdcd;
     --text-accent: #97a6bb;
+}
+
+
+/* ============================================================
+   氛围光晕 / Ambient glow
+   每套配色一层专属主题色光晕，极淡、极缓、不干扰阅读
+   由 kj-ambient 开关控制，kj-ambient-level 调三档强度
+   ============================================================ */
+
+/* 建立层叠上下文，让光晕落在正文文字下层 */
+body.kj-ambient .markdown-preview-view,
+body.kj-ambient .cm-editor {
+    position: relative;
+    isolation: isolate;
+}
+
+body.kj-ambient .markdown-preview-view::before,
+body.kj-ambient .cm-editor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 62% 58% at var(--kj-ambient-pos),
+        rgba(var(--kj-ambient-r), var(--kj-ambient-g), var(--kj-ambient-b), var(--kj-ambient-a)) 0%,
+        rgba(var(--kj-ambient-r), var(--kj-ambient-g), var(--kj-ambient-b), 0) 72%
+    );
+    background-repeat: no-repeat;
+    animation: kj-ambient-flow var(--kj-ambient-drift) ease-in-out infinite alternate;
+}
+
+@keyframes kj-ambient-flow {
+    0%   { transform: translate3d(-3%, -2%, 0) scale(1);    opacity: 0.75; }
+    50%  { transform: translate3d(2%, 3%, 0) scale(1.08);   opacity: 1; }
+    100% { transform: translate3d(4%, -1%, 0) scale(1.03);  opacity: 0.8; }
+}
+
+/* 强度三档（覆盖默认 0.06） */
+body.kj-ambient.kj-ambient-quiet  { --kj-ambient-a: 0.03; }
+body.kj-ambient.kj-ambient-normal { --kj-ambient-a: 0.06; }
+body.kj-ambient.kj-ambient-strong { --kj-ambient-a: 0.11; }
+
+/* 八套主题：各自的亮/暗光晕色、起点位置与周期 */
+body.kj-ambient.kj-scheme-xuanzhi.theme-light { --kj-ambient-r: 93;  --kj-ambient-g: 117; --kj-ambient-b: 93;  --kj-ambient-pos: 20% 18%; --kj-ambient-drift: 52s; }
+body.kj-ambient.kj-scheme-xuanzhi.theme-dark  { --kj-ambient-r: 163; --kj-ambient-g: 182; --kj-ambient-b: 154; --kj-ambient-pos: 20% 18%; --kj-ambient-drift: 52s; }
+body.kj-ambient.kj-scheme-tianqing.theme-light { --kj-ambient-r: 111; --kj-ambient-g: 136; --kj-ambient-b: 155; --kj-ambient-pos: 50% 10%; --kj-ambient-drift: 58s; }
+body.kj-ambient.kj-scheme-tianqing.theme-dark  { --kj-ambient-r: 148; --kj-ambient-g: 174; --kj-ambient-b: 192; --kj-ambient-pos: 50% 10%; --kj-ambient-drift: 58s; }
+body.kj-ambient.kj-scheme-zhuying.theme-light { --kj-ambient-r: 120; --kj-ambient-g: 146; --kj-ambient-b: 120; --kj-ambient-pos: 15% 62%; --kj-ambient-drift: 46s; }
+body.kj-ambient.kj-scheme-zhuying.theme-dark  { --kj-ambient-r: 150; --kj-ambient-g: 173; --kj-ambient-b: 150; --kj-ambient-pos: 15% 62%; --kj-ambient-drift: 46s; }
+body.kj-ambient.kj-scheme-xiangse.theme-light { --kj-ambient-r: 165; --kj-ambient-g: 132; --kj-ambient-b: 92;  --kj-ambient-pos: 72% 70%; --kj-ambient-drift: 62s; }
+body.kj-ambient.kj-scheme-xiangse.theme-dark  { --kj-ambient-r: 201; --kj-ambient-g: 169; --kj-ambient-b: 124; --kj-ambient-pos: 72% 70%; --kj-ambient-drift: 62s; }
+body.kj-ambient.kj-scheme-zhusha.theme-light { --kj-ambient-r: 168; --kj-ambient-g: 127; --kj-ambient-b: 115; --kj-ambient-pos: 65% 38%; --kj-ambient-drift: 44s; }
+body.kj-ambient.kj-scheme-zhusha.theme-dark  { --kj-ambient-r: 195; --kj-ambient-g: 154; --kj-ambient-b: 142; --kj-ambient-pos: 65% 38%; --kj-ambient-drift: 44s; }
+body.kj-ambient.kj-scheme-jilan.theme-light { --kj-ambient-r: 103; --kj-ambient-g: 131; --kj-ambient-b: 154; --kj-ambient-pos: 48% 82%; --kj-ambient-drift: 56s; }
+body.kj-ambient.kj-scheme-jilan.theme-dark  { --kj-ambient-r: 139; --kj-ambient-g: 163; --kj-ambient-b: 184; --kj-ambient-pos: 48% 82%; --kj-ambient-drift: 56s; }
+body.kj-ambient.kj-scheme-shuimo.theme-light { --kj-ambient-r: 95;  --kj-ambient-g: 111; --kj-ambient-b: 107; --kj-ambient-pos: 50% 50%; --kj-ambient-drift: 64s; }
+body.kj-ambient.kj-scheme-shuimo.theme-dark  { --kj-ambient-r: 179; --kj-ambient-g: 186; --kj-ambient-b: 182; --kj-ambient-pos: 50% 50%; --kj-ambient-drift: 64s; }
+body.kj-ambient.kj-scheme-yuebai.theme-light { --kj-ambient-r: 125; --kj-ambient-g: 146; --kj-ambient-b: 156; --kj-ambient-pos: 75% 20%; --kj-ambient-drift: 50s; }
+body.kj-ambient.kj-scheme-yuebai.theme-dark  { --kj-ambient-r: 168; --kj-ambient-g: 216; --kj-ambient-b: 232; --kj-ambient-pos: 75% 20%; --kj-ambient-drift: 50s; }
+
+/* 尊重系统「减少动态」偏好：光晕静止为柔光 */
+@media (prefers-reduced-motion: reduce) {
+    body.kj-ambient .markdown-preview-view::before,
+    body.kj-ambient .cm-editor::before {
+        animation: none;
+    }
 }

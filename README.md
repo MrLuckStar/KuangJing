@@ -101,6 +101,8 @@ Each scheme includes both light and dark variants, switchable via the Style Sett
   Bamboo green / sky blue / cinnabar / indigo, each with 9 light and 9 dark steps.
 - **标题朱印 / Title seal** — H1 下方的竹青渐变细线与朱砂小印，可开关。
   Gradient rule and small cinnabar seal under H1, toggleable.
+- **氛围光晕 / Ambient glow** — 正文区一层极淡、缓缓流动的主题色光晕，每套配色各有专属色调与轨迹；不遮挡文字、不影响点击，尊重系统「减少动态」偏好。可开关，三档强度（静谧 / 标准 / 明显）。
+  A very soft, slowly drifting glow of each scheme's accent color in the reading area — never over text, never blocking clicks. Toggleable with three intensity levels (quiet / normal / strong), and honors reduced-motion.
 - **标题层级标记 / Heading level badges** — 悬停标题时左侧浮出 H1–H6 小标，六级各用一种中国色（亮色：中国红 / 竹青 / 景泰蓝 / 栗色 / 紫檀 / 鸦青；暗色：浅绛 / 铜绿 / 天水碧 / 缃色 / 藕荷 / 月白），阅读视图与实时预览均生效，可开关。
   Hovering a heading reveals an H1–H6 badge on its left, each level in its own Chinese color (light: Chinese red / bamboo green / cloisonné blue / chestnut / purple sandalwood / crow green; dark: light crimson / copper green / sky-blue / pale ochre / lotus root / moon white); works in reading view and live preview, toggleable.
 - **正文自适应铺满 / Full-width reading** — 默认关闭 Obsidian 的「可读行长度」，正文铺满窗口；可在设置里切回固定行宽居中窄栏。
