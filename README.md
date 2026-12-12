@@ -1,6 +1,6 @@
 # 旷境 KuangJing
 
-[![版本 / Version](https://img.shields.io/badge/version-1.0.3-528184?style=flat-square)](https://github.com/MrLuckStar/KuangJing/releases)
+[![版本 / Version](https://img.shields.io/badge/version-1.0.4-528184?style=flat-square)](https://github.com/MrLuckStar/KuangJing/releases)
 [![Obsidian](https://img.shields.io/badge/Obsidian-%E4%B8%BB%E9%A2%98-theme?style=flat-square&color=7c3aed)](https://obsidian.md/)
 [![许可 / License](https://img.shields.io/badge/license-MIT-8c763c?style=flat-square)](LICENSE)
 [![下载 / Downloads](https://img.shields.io/github/downloads/MrLuckStar/KuangJing/total?style=flat-square&color=467fc4)](https://github.com/MrLuckStar/KuangJing/releases)
