@@ -542,26 +542,28 @@ body.theme-dark {
    覆盖 Obsidian 的「可读行长度」固定宽度限制
    ============================================================ */
 
-/* 阅读视图与编辑视图均铺满可用宽度 */
-.markdown-preview-view,
-.markdown-preview-view .markdown-preview-sizer,
-.cm-editor .cm-content,
-.cm-editor .cm-scroller {
-    max-width: none !important;
+/* 阅读视图与编辑视图均铺满可用宽度
+   用 body 前缀提高特异性以覆盖 Obsidian 原生样式，无需强制声明 */
+body .markdown-preview-view,
+body .markdown-preview-view .markdown-preview-sizer,
+body .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+body .cm-editor .cm-content,
+body .cm-editor .cm-scroller {
+    max-width: none;
 }
 
 /* 去掉居中留白，保留两侧内边距 */
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
-.markdown-preview-view .markdown-preview-sizer {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 32px !important;
-    padding-right: 32px !important;
+body .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+body .markdown-preview-view .markdown-preview-sizer {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 32px;
+    padding-right: 32px;
 }
 
-.cm-editor .cm-content {
-    padding-left: 32px !important;
-    padding-right: 32px !important;
+body .cm-editor .cm-content {
+    padding-left: 32px;
+    padding-right: 32px;
 }
 
 /* 关闭时恢复 Obsidian 原生可读行长度 */
@@ -569,11 +571,11 @@ body.kj-readable-line .markdown-preview-view,
 body.kj-readable-line .markdown-preview-view .markdown-preview-sizer,
 body.kj-readable-line .cm-editor .cm-content,
 body.kj-readable-line .cm-editor .cm-scroller {
-    max-width: var(--line-width, 700px) !important;
+    max-width: var(--line-width, 700px);
 }
 body.kj-readable-line .markdown-preview-view .markdown-preview-sizer {
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 
@@ -929,27 +931,28 @@ body.theme-dark .markdown-preview-view tr:nth-child(even) td {
 }
 
 /* 标签 */
-.tag,
+.markdown-preview-view .tag,
 .cm-editor .cm-tag {
-    background: var(--kj-accent-soft, rgba(125, 148, 112, 0.14)) !important;
-    color: var(--kj-accent, #67795f) !important;
+    background: var(--kj-accent-soft, rgba(125, 148, 112, 0.14));
+    color: var(--kj-accent, #67795f);
     border: 1px solid var(--kj-accent-soft, rgba(125, 148, 112, 0.22));
     border-radius: 999px;
     padding: 1px 9px;
     font-size: 0.88em;
 }
-body.theme-dark .tag,
+body.theme-dark .markdown-preview-view .tag,
 body.theme-dark .cm-editor .cm-tag {
-    color: var(--kj-accent, #a3b69a) !important;
+    color: var(--kj-accent, #a3b69a);
 }
 
 /* 朱砂高亮（可选） */
-body.kj-cinnabar-highlight ::selection {
-    background: rgba(181, 83, 74, 0.20) !important;
+body.kj-cinnabar-highlight .markdown-preview-view ::selection,
+body.kj-cinnabar-highlight .cm-editor ::selection {
+    background: rgba(181, 83, 74, 0.20);
 }
 body.kj-cinnabar-highlight .cm-editor .cm-selectionBackground,
 body.kj-cinnabar-highlight .cm-editor.cm-focused .cm-selectionBackground {
-    background: rgba(181, 83, 74, 0.20) !important;
+    background: rgba(181, 83, 74, 0.20);
 }
 body.kj-cinnabar-highlight .markdown-preview-view mark {
     background: rgba(181, 83, 74, 0.18);
@@ -1019,7 +1022,6 @@ body.theme-dark .cm-editor .cm-strong {
 .markdown-preview-view li.task-list-item.is-checked {
     color: var(--text-faint);
     text-decoration: line-through;
-    text-decoration-color: var(--kj-line);
 }
 
 
@@ -1069,9 +1071,8 @@ body.theme-dark .cm-editor .cm-activeLine {
 .cm-editor .cm-table-widget .cm-cursor,
 .cm-editor .cm-table-widget .cm-dropCursor,
 .cm-editor .cm-table-widget .cm-cursor-primary {
-    border-left-color: var(--caret-color, var(--kj-zhusha)) !important;
-    border-left-width: 2px !important;
-    opacity: 1 !important;
+    border-left: 2px solid var(--caret-color, var(--kj-zhusha));
+    opacity: 1;
 }
 body.theme-dark .cm-editor .cm-table-widget,
 body.theme-dark .cm-editor .cm-table-widget td,
@@ -1162,14 +1163,14 @@ body.theme-dark .workspace-split.mod-right-split .workspace-leaf-content {
 /* 悬停效果：柔和 = 中性极淡底色 + 文字不变色；关闭 = 完全无变化 */
 body.kj-sidebar-hover-soft .nav-file-title:hover,
 body.kj-sidebar-hover-soft .nav-folder-title:hover {
-    background: var(--kj-sidebar-hover-bg) !important;
-    color: var(--text-normal) !important;
+    background: var(--kj-sidebar-hover-bg);
+    color: var(--text-normal);
     border-radius: 4px;
 }
 body.kj-sidebar-hover-off .nav-file-title:hover,
 body.kj-sidebar-hover-off .nav-folder-title:hover {
-    background: transparent !important;
-    color: var(--text-normal) !important;
+    background: transparent;
+    color: var(--text-normal);
 }
 
 .nav-file-title.is-active {
