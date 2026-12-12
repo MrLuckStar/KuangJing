@@ -184,7 +184,7 @@ settings:
         type: class-toggle
     -
         id: kj-ambient
-        default: true
+        default: false
         title: 氛围光晕
         title.zh: 氛围光晕
         description: 正文区一层随时间缓缓流转的主题色光晕，极淡、不干扰阅读；每套配色各有专属光晕
