@@ -105,12 +105,14 @@ Each scheme includes both light and dark variants, switchable via the Style Sett
   A very soft, slowly drifting glow of each scheme's accent color in the reading area — never over text, never blocking clicks. Toggleable with three intensity levels (quiet / normal / strong), and honors reduced-motion.
 - **标题层级标记 / Heading level badges** — 悬停标题时左侧浮出 H1–H6 小标，六级各用一种中国色（亮色：中国红 / 竹青 / 景泰蓝 / 栗色 / 紫檀 / 鸦青；暗色：浅绛 / 铜绿 / 天水碧 / 缃色 / 藕荷 / 月白），阅读视图与实时预览均生效，可开关。
   Hovering a heading reveals an H1–H6 badge on its left, each level in its own Chinese color (light: Chinese red / bamboo green / cloisonné blue / chestnut / purple sandalwood / crow green; dark: light crimson / copper green / sky-blue / pale ochre / lotus root / moon white); works in reading view and live preview, toggleable.
+- **标题分级配色 / Distinct heading colors** — H1–H6 标题本身用六种不同的低饱和护眼色，帮助快速识别层级；亮色用黛蓝 / 雾蓝 / 竹绿 / 青灰 / 灰褐 / 岩石灰，暗色用对应的浅色调，阅读视图与实时预览同步。
+  H1–H6 headings themselves take six distinct muted, eye-friendly colors for quick level recognition — light mode: indigo / mist blue / bamboo green / cyan gray / taupe / stone gray, with matching light tones in dark mode; synced across reading view and live preview.
 - **正文自适应铺满 / Full-width reading** — 默认关闭 Obsidian 的「可读行长度」，正文铺满窗口；可在设置里切回固定行宽居中窄栏。
   Readable line length is off by default so content fills the window; toggle it back on for a centered narrow column.
 - **表格宽度四档 / Four table widths** — 短（按内容）/ 中（60%）/ 长（85%）/ 满（100%），默认短表格。
   Short (content-fit) / medium (60%) / long (85%) / full (100%), short by default.
-- **侧边栏可调 / Sidebar controls** — 文件树字体大小滑块（11–20px，默认 15px）；悬停效果三档：柔和 / 关闭 / 原样。
-  File-tree font-size slider (11–20px, default 15px) and three hover modes: soft / off / native.
+- **侧边栏可调 / Sidebar controls** — 文件树字体大小滑块（11–20px，默认 15px）；悬停效果三档：关闭（默认，文字最清晰不发虚）/ 柔和（极淡底色）/ 原样。
+  File-tree font-size slider (11–20px, default 15px) and three hover modes: off (default, text stays crisp) / soft (faint background) / native.
 - **细边框与圆角 / Fine borders & radii** — 面板、代码块、引用、表格、Callout 统一边框语言，圆角可调。
   Consistent borders on panels, code, quotes, tables and callouts; adjustable radius.
 - **细节打磨 / Details** — 三级嵌套引用变色、渐变分隔线、任务复选框、标签药丸、滚动条、标签页指示线、移动端适配。

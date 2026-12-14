@@ -95,16 +95,16 @@ settings:
         id: kj-sidebar-hover
         title: 侧边栏悬停效果
         title.zh: 侧边栏悬停效果
-        description: 柔和=极淡中性底色且文字不变色；关闭=悬停无任何变化；原样=Obsidian 默认
-        description.zh: 柔和=极淡中性底色且文字不变色；关闭=悬停无任何变化；原样=Obsidian 默认
+        description: 关闭=悬停时文字完全不变、最清晰（默认）；柔和=加极淡底色；原样=Obsidian 默认
+        description.zh: 关闭=悬停时文字完全不变、最清晰（默认）；柔和=加极淡底色；原样=Obsidian 默认
         type: class-select
         allowEmpty: false
-        default: kj-sidebar-hover-soft
+        default: kj-sidebar-hover-off
         options:
-            -   label: 柔和（推荐）
-                value: kj-sidebar-hover-soft
-            -   label: 关闭悬停变化
+            -   label: 关闭（文字最清晰，推荐）
                 value: kj-sidebar-hover-off
+            -   label: 柔和（极淡底色）
+                value: kj-sidebar-hover-soft
             -   label: 原样（Obsidian 默认）
                 value: kj-sidebar-hover-native
     -
@@ -664,6 +664,34 @@ body.kj-paper-tone.theme-light .markdown-preview-view {
     color: var(--text-normal);
 }
 
+/* 标题分级配色：取自色卡的低饱和护眼色，六级各异、亮暗各一套
+   阅读视图与实时预览同步，层级由重到轻 */
+body.theme-light .markdown-preview-view h1,
+body.theme-light .cm-editor .cm-header-1 { color: #3e4f77; }
+body.theme-light .markdown-preview-view h2,
+body.theme-light .cm-editor .cm-header-2 { color: #738499; }
+body.theme-light .markdown-preview-view h3,
+body.theme-light .cm-editor .cm-header-3 { color: #5d755d; }
+body.theme-light .markdown-preview-view h4,
+body.theme-light .cm-editor .cm-header-4 { color: #50716f; }
+body.theme-light .markdown-preview-view h5,
+body.theme-light .cm-editor .cm-header-5 { color: #a3897d; }
+body.theme-light .markdown-preview-view h6,
+body.theme-light .cm-editor .cm-header-6 { color: #bab1a1; }
+
+body.theme-dark .markdown-preview-view h1,
+body.theme-dark .cm-editor .cm-header-1 { color: #b1ccff; }
+body.theme-dark .markdown-preview-view h2,
+body.theme-dark .cm-editor .cm-header-2 { color: #a8bdcf; }
+body.theme-dark .markdown-preview-view h3,
+body.theme-dark .cm-editor .cm-header-3 { color: #b6c9b6; }
+body.theme-dark .markdown-preview-view h4,
+body.theme-dark .cm-editor .cm-header-4 { color: #95b6bd; }
+body.theme-dark .markdown-preview-view h5,
+body.theme-dark .cm-editor .cm-header-5 { color: #c2aba0; }
+body.theme-dark .markdown-preview-view h6,
+body.theme-dark .cm-editor .cm-header-6 { color: #ccd2d6; }
+
 .markdown-preview-view h1,
 .cm-editor .cm-header-1 {
     font-size: 1.85em;
@@ -1199,10 +1227,14 @@ body.kj-sidebar-hover-soft .nav-folder-title:hover {
     color: var(--text-normal);
     border-radius: 4px;
 }
+/* 关闭：覆盖 Obsidian 原生 hover 的透明度/滤镜，保证文字不发虚 */
 body.kj-sidebar-hover-off .nav-file-title:hover,
-body.kj-sidebar-hover-off .nav-folder-title:hover {
+body.kj-sidebar-hover-off .nav-folder-title:hover,
+body.kj-sidebar-hover-off .tree-item-self:hover {
     background: transparent;
     color: var(--text-normal);
+    opacity: 1;
+    filter: none;
 }
 
 .nav-file-title.is-active {
@@ -1285,8 +1317,9 @@ body.kj-sidebar-hover-off .nav-folder-title:hover {
    弹窗 · 设置 · 命令面板
    ============================================================ */
 
+/* 不模糊背景：搜索框/命令面板弹出时保持背景内容清晰可读 */
 .modal-container {
-    backdrop-filter: blur(4px);
+    backdrop-filter: none;
 }
 .modal {
     border: 1px solid var(--background-modifier-border);
