@@ -1,6 +1,6 @@
 # 旷境 KuangJing
 
-[![版本 / Version](https://img.shields.io/badge/version-1.0.4-528184?style=flat-square)](https://github.com/MrLuckStar/KuangJing/releases)
+[![版本 / Version](https://img.shields.io/badge/version-1.0.5-528184?style=flat-square)](https://github.com/MrLuckStar/KuangJing/releases)
 [![Obsidian](https://img.shields.io/badge/Obsidian-%E4%B8%BB%E9%A2%98-theme?style=flat-square&color=7c3aed)](https://obsidian.md/)
 [![许可 / License](https://img.shields.io/badge/license-MIT-8c763c?style=flat-square)](LICENSE)
 [![下载 / Downloads](https://img.shields.io/github/downloads/MrLuckStar/KuangJing/total?style=flat-square&color=467fc4)](https://github.com/MrLuckStar/KuangJing/releases)
@@ -105,7 +105,8 @@ Each scheme includes both light and dark variants, switchable via the Style Sett
   A very soft, slowly drifting glow of each scheme's accent color in the reading area — never over text, never blocking clicks. Toggleable with three intensity levels (quiet / normal / strong), and honors reduced-motion.
 - **标题层级标记 / Heading level badges** — 悬停标题时左侧浮出 H1–H6 小标，六级各用一种中国色（亮色：中国红 / 竹青 / 景泰蓝 / 栗色 / 紫檀 / 鸦青；暗色：浅绛 / 铜绿 / 天水碧 / 缃色 / 藕荷 / 月白），阅读视图与实时预览均生效，可开关。
   Hovering a heading reveals an H1–H6 badge on its left, each level in its own Chinese color (light: Chinese red / bamboo green / cloisonné blue / chestnut / purple sandalwood / crow green; dark: light crimson / copper green / sky-blue / pale ochre / lotus root / moon white); works in reading view and live preview, toggleable.
-- **标题分级配色 / Distinct heading colors** — H1–H6 标题本身用六种不同的低饱和护眼色，帮助快速识别层级；亮色用黛蓝 / 雾蓝 / 竹绿 / 青灰 / 灰褐 / 岩石灰，暗色用对应的浅色调，阅读视图与实时预览同步。
+- **标题分级配色 / Distinct heading colors** — H1–H6 标题本身用六种低饱和护眼色，相邻层级刻意拉开色相、一眼可辨；亮色/暗色各一套独立体系：亮色走冷色（靛蓝 / 青碧 / 松绿 / 雾蓝 / 深青 / 灰蓝），暗色走暖色（缃金 / 丹霞 / 藕粉 / 沙黄 / 暖棕 / 亚麻灰），阅读视图与实时预览同步。
+  Six low-saturation eye-friendly colors for H1–H6 with deliberately distinct adjacent hues; two independent palettes: cool tones for light mode (indigo / teal / pine green / mist blue / deep cyan / cool gray), warm tones for dark mode (amber / terracotta / lotus pink / sand / warm brown / linen), synced in reading view and live preview.
   H1–H6 headings themselves take six distinct muted, eye-friendly colors for quick level recognition — light mode: indigo / mist blue / bamboo green / cyan gray / taupe / stone gray, with matching light tones in dark mode; synced across reading view and live preview.
 - **正文自适应铺满 / Full-width reading** — 默认关闭 Obsidian 的「可读行长度」，正文铺满窗口；可在设置里切回固定行宽居中窄栏。
   Readable line length is off by default so content fills the window; toggle it back on for a centered narrow column.
